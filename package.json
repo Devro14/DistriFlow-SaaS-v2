@@ -1,0 +1,17 @@
+{
+  "name": "distriflow-saas-v2",
+  "version": "1.1.0",
+  "private": true,
+  "description": "DistriFlow: aplikasi sales order, pembayaran, dan piutang distributor. Front-end statis + REST API Express (Vercel Function).",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch backend/src/server.js",
+    "check": "node --check backend/src/app.js && node --check api/index.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "express": "4.22.3"
+  }
+}

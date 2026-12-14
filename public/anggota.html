@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Tim – DistriFlow</title>
+  <meta name="description" content="Profil anggota Kelompok Palembang IF-48-09 yang mengembangkan DistriFlow">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Halaman Profil Anggota (khusus Tugas 12) – memakai token desain yang sama dengan aplikasi */
+    .team-page { min-height: 100vh; background: var(--bg); }
+    .team-top { background: var(--navy); color: #fff; }
+    .team-top .bar { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .team-top .brand { padding: 0; }
+    .team-top .brand b { color: #fff; font: 700 18px var(--font-head); display: block; }
+    .team-top .brand small { color: var(--nav-text); font-size: 12px; }
+    .team-top .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+    .team-top .btn:hover { background: rgba(255,255,255,.08); }
+    .hero { max-width: 1120px; margin: 0 auto; padding: 40px 24px 32px; }
+    .hero .eyebrow { display: inline-flex; gap: 6px; align-items: center; color: #9DB5FF; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; }
+    .hero h1 { color: #fff; font: 800 34px/42px var(--font-head); margin: 10px 0 8px; }
+    .hero p { color: #C9D2E8; max-width: 680px; font-size: 15px; line-height: 24px; }
+    .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .hero .meta > span { display: inline-flex; gap: 6px; align-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #E6EBF7; padding: 6px 12px; border-radius: 999px; font-size: 12px; }
+    .hero .meta .ms { font-size: 16px; color: #9DB5FF; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 48px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: -24px; }
+    .member { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(17,28,51,.06); padding: 24px 20px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .15s, box-shadow .15s; }
+    .member:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(17,28,51,.10); }
+    .photo { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 800 30px var(--font-head); color: #fff; position: relative; overflow: hidden; margin-bottom: 14px; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--border); }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .member h3 { font: 700 17px/24px var(--font-head); }
+    .member .nim { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .member .nim .ms { font-size: 14px; }
+    .member .role { margin-top: 12px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .member .desc { color: var(--text-2); font-size: 13px; line-height: 20px; margin-top: 12px; flex: 1; }
+    .member .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); width: 100%; }
+    .member .tags span { font-size: 11px; color: var(--draft); background: var(--draft-bg); border-radius: 4px; padding: 3px 8px; }
+    .section-title { display: flex; gap: 8px; align-items: center; font: 700 18px var(--font-head); margin: 40px 0 14px; }
+    .section-title .ms { color: var(--primary); font-size: 22px; }
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .about .card-body p { color: var(--text-2); line-height: 22px; }
+    .about ul { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+    .about li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-2); }
+    .about li .ms { color: var(--success); font-size: 18px; }
+    .kv { display: grid; grid-template-columns: 120px 1fr; gap: 10px 12px; font-size: 13px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { font-weight: 600; text-align: left; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack span { font-size: 12px; background: var(--primary-soft); color: var(--primary); border-radius: 4px; padding: 3px 8px; font-weight: 600; }
+    .team-foot { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; border-top: 1px solid var(--border); }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } .about { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; line-height: 34px; } .team-top .btn .lbl { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="team-page">
+    <header class="team-top">
+      <div class="bar">
+        <div class="brand"><div class="logo">DF</div><div><b>DistriFlow</b><small>Distribusi &amp; POS Bandung</small></div></div>
+        <a class="btn" id="backBtn" href="index.html"><span class="ms">arrow_back</span><span class="lbl">Kembali ke aplikasi</span></a>
+      </div>
+      <section class="hero">
+        <span class="eyebrow"><span class="ms">group</span>Profil Tim Pengembang</span>
+        <h1>Kelompok Palembang</h1>
+        <p>Empat mahasiswa S1 Informatika Telkom University yang merancang, membangun, dan men-deploy DistriFlow, aplikasi sales order, pembayaran, dan piutang untuk distributor.</p>
+        <div class="meta">
+          <span><span class="ms">badge</span>Kelas IF-48-09</span>
+          <span><span class="ms">lightbulb</span>CAK3EAB3 Komputasi Awan &amp; Terdistribusi</span>
+          <span><span class="ms">person</span>Dosen: Pak Immanuel Sembiring (ISB)</span>
+          <span><span class="ms">location_on</span>Telkom University, Bandung</span>
+        </div>
+      </section>
+      <div style="height:24px"></div>
+    </header>
+
+    <main class="wrap">
+      <div class="grid" id="members"></div>
+
+      <h2 class="section-title"><span class="ms">info</span>Tentang Proyek</h2>
+      <div class="about">
+        <div class="card"><div class="card-body">
+          <p><b>DistriFlow</b> membantu distributor di Bandung mencatat sales order, memproses pembayaran tunai maupun kredit, memantau piutang jatuh tempo, dan mendapat rekomendasi restock otomatis.</p>
+          <ul>
+            <li><span class="ms">check_circle</span>Login berbasis peran: Admin, Sales, Kasir, dan Petugas Gudang</li>
+            <li><span class="ms">check_circle</span>Sales order, invoice A4 / struk 80 mm, pembayaran, dan pelunasan piutang</li>
+            <li><span class="ms">check_circle</span>Fitur cerdas: rekomendasi restock dan label risiko pelanggan</li>
+            <li><span class="ms">check_circle</span>Di-deploy di Vercel (PaaS): front-end lewat CDN, REST API sebagai Vercel Function</li>
+          </ul>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <dl class="kv">
+            <dt>Mata kuliah</dt><dd>Komputasi Awan &amp; Terdistribusi</dd>
+            <dt>Tugas</dt><dd>Tugas 12 – PaaS (Vercel)</dd>
+            <dt>Program studi</dt><dd>S1 Informatika, Fakultas Informatika</dd>
+            <dt>Teknologi</dt><dd><div class="stack"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Vercel</span></div></dd>
+            <dt>Repositori</dt><dd><a href="https://github.com/Devro14/DistriFlow-SaaS-v2" target="_blank" rel="noopener">github.com/Devro14/DistriFlow-SaaS-v2</a></dd>
+          </dl>
+        </div></div>
+      </div>
+    </main>
+    <footer class="team-foot">© 2026 Kelompok Palembang · IF-48-09 · Telkom University</footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Data anggota. Foto opsional: simpan file di img/anggota/, lalu isi photo: "img/anggota/<nama-file>.jpg".
+    // Jika photo kosong, yang tampil adalah inisial nama.
+    const MEMBERS = [
+      { name: "Wulan Agustin", nim: "103012430047", role: "Cloud Architect", color: "#1D4ED7", photo: "",
+        desc: "Merancang arsitektur usulan three-tier multi-AZ dengan load balancer dan auto scaling untuk skala produksi.",
+        tags: ["Arsitektur", "Load Balancer", "Auto Scaling"] },
+      { name: "Alisha Kirana Anindya", nim: "103012400231", role: "System Analyst", color: "#157F3B", photo: "",
+        desc: "Menganalisis kebutuhan dan masalah arsitektur sistem, serta menyusun dokumentasi pengelolaan resource cloud.",
+        tags: ["Analisis Sistem", "Dokumentasi", "Cloud"] },
+      { name: "Devrosan", nim: "103012430024", role: "Full-stack Developer", color: "#A15C00", photo: "",
+        desc: "Membangun front-end dan REST API Express, lalu men-deploy aplikasi ke AWS EC2 (IaaS) dan Vercel (PaaS).",
+        tags: ["Node.js", "Express", "Vercel", "AWS EC2"] },
+      { name: "Zuriel Egan Souisa", nim: "103012400138", role: "UI/UX Designer", color: "#7A3CC7", photo: "",
+        desc: "Merancang wireframe high-fidelity dan design system DistriFlow di Figma: warna, tipografi, serta komponen halaman.",
+        tags: ["Figma", "Wireframe", "Design System"] },
+    ];
+    $("#members").innerHTML = MEMBERS.map((m) => `
+      <article class="member">
+        <div class="photo" style="background:${m.color}">${esc(initials(m.name))}
+          ${m.photo ? `<img src="${m.photo}" alt="Foto ${esc(m.name)}" onerror="this.remove()">` : ""}</div>
+        <h3>${esc(m.name)}</h3>
+        <span class="nim"><span class="ms">badge</span>NIM ${m.nim}</span>
+        <span class="role">${esc(m.role)}</span>
+        <p class="desc">${esc(m.desc)}</p>
+        <div class="tags">${m.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      </article>`).join("");
+    // Tombol kembali: ke dashboard jika sudah login, ke halaman login jika belum
+    if (Session.token && Session.user) { $("#backBtn").href = "dashboard.html"; }
+  </script>
+</body>
+</html>
